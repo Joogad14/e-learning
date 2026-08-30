@@ -9,229 +9,263 @@ import {
   FaEnvelope,
   FaPhone,
   FaLocationDot,
+  FaArrowRight,
 } from "react-icons/fa6";
 
 export default function Footer() {
   return (
     <footer
-        id="footer"
-        className="relative bg-gray-900 text-gray-300 overflow-hidden"
-        >
+      id="footer"
+      className="relative bg-gray-950 text-gray-300 overflow-hidden"
+    >
+      {/* ================= BACKGROUND GLOW ================= */}
 
-        {/* Background Glow */}
-        <div className="absolute top-0 left-0 w-80 h-80 bg-purple-700/10 rounded-full blur-3xl"></div>
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-purple-700/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-700/10 rounded-full blur-3xl"></div>
+      <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-indigo-700/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16">
+      {/* ================= MAIN FOOTER ================= */}
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
 
-          {/* Column 1 */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-14">
+
+          {/* ================= BRAND ================= */}
+
           <div>
 
-            <div className="mb-6">
-                <Image
-                    src="/logo/logo0.png"
-                    alt="JMEdusphere Logo"
-                    width={240}
-                    height={60}
-                    className="h-auto w-auto"
-                    priority
-                />
-                </div>
+            <Link href="/" className="inline-block mb-7">
+              <Image
+                src="/logo/logo0.png"
+                alt="JMEdusphere Logo"
+                width={240}
+                height={60}
+                className="w-auto h-auto"
+                priority
+              />
+            </Link>
 
-            <p className="leading-7">
-              JMEdusphere is an AI-powered educational platform connecting
+            <p className="text-gray-400 leading-8 max-w-sm">
+              JMEdusphere is an intelligent educational platform connecting
               institutions, lecturers, and students through modern digital
-              learning, secure payment management, and academic innovation.
+              learning, academic management, secure payments, and innovative
+              education technology.
             </p>
 
-            <div className="flex gap-4 mt-8">
+            {/* Social Media */}
 
-              <a
+            <div className="flex flex-wrap gap-3 mt-8">
+
+              <SocialIcon
                 href="#"
-                className="w-11 h-11 rounded-full bg-purple-700 flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all duration-300"
+                label="Facebook"
               >
                 <FaFacebookF />
-              </a>
+              </SocialIcon>
 
-              <a
+              <SocialIcon
                 href="#"
-                className="w-11 h-11 rounded-full bg-purple-700 flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all duration-300"
+                label="Instagram"
               >
                 <FaInstagram />
-              </a>
+              </SocialIcon>
 
-              <a
+              <SocialIcon
                 href="#"
-                className="w-11 h-11 rounded-full bg-purple-700 flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all duration-300"
+                label="LinkedIn"
               >
                 <FaLinkedinIn />
-              </a>
+              </SocialIcon>
 
-              <a
+              <SocialIcon
                 href="#"
-                className="w-11 h-11 rounded-full bg-purple-700 flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all duration-300"
+                label="YouTube"
               >
                 <FaYoutube />
-              </a>
+              </SocialIcon>
 
-              <a
+              <SocialIcon
                 href="#"
-                className="w-11 h-11 rounded-full bg-purple-700 flex items-center justify-center shadow-lg hover:scale-110 hover:bg-purple-600 transition-all duration-300"
+                label="X"
               >
                 <FaXTwitter />
-              </a>
+              </SocialIcon>
 
             </div>
 
           </div>
 
-          {/* Column 2 */}
+
+          {/* ================= QUICK LINKS ================= */}
+
           <div>
 
-            <h3 className="text-white text-xl font-semibold mb-6">
+            <h3 className="text-white text-lg font-bold mb-7">
               Quick Links
             </h3>
 
             <ul className="space-y-4">
 
-              <li>
-        <Link
-            href="/"
-            className="hover:text-purple-400 transition-colors duration-300"
-        >
-            Home
-        </Link>
-        </li>
+              <FooterLink href="/">
+                Home
+              </FooterLink>
 
-        <li>
-        <Link
-            href="/#about"
-            className="hover:text-purple-400 transition-colors duration-300"
-        >
-            About
-        </Link>
-        </li>
+              <FooterLink href="/about">
+                About JMEdusphere
+              </FooterLink>
 
-        <li>
-        <Link
-            href="/#features"
-            className="hover:text-purple-400 transition-colors duration-300"
-        >
-            Features
-        </Link>
-        </li>
+              <FooterLink href="/features">
+                Features
+              </FooterLink>
 
-        <li>
-        <Link
-            href="/#institutions"
-            className="hover:text-purple-400 transition-colors duration-300"
-        >
-            Institutions
-        </Link>
-        </li>
+              <FooterLink href="/institutions">
+                Institutions
+              </FooterLink>
 
-        <li>
-        <Link
-            href="/#contact"
-            className="hover:text-purple-400 transition-colors duration-300"
-        >
-            Contact
-        </Link>
-        </li>
-
-              
+              <FooterLink href="/contact">
+                Contact Us
+              </FooterLink>
 
             </ul>
 
           </div>
 
-          {/* Column 3 */}
+
+          {/* ================= PORTALS ================= */}
+
           <div>
 
-            <h3 className="text-white text-xl font-semibold mb-6">
+            <h3 className="text-white text-lg font-bold mb-7">
               Portals
             </h3>
 
             <ul className="space-y-4">
 
-              <li>
-                <Link href="/student/login">
-                  Student Login
-                </Link>
-              </li>
+              <FooterLink href="/student/login">
+                Student Login
+              </FooterLink>
 
-              <li>
-                <Link href="/lecturer/login">
-                  Lecturer Login
-                </Link>
-              </li>
+              <FooterLink href="/lecturer/login">
+                Lecturer Login
+              </FooterLink>
 
-              <li>
-                <Link href="/school-admin/login">
-                  School Admin Login
-                </Link>
-              </li>
+              <FooterLink href="/school-admin/login">
+                School Admin Login
+              </FooterLink>
 
-              <li>
-                <Link href="/super-admin/login">
-                  Super Admin Login
-                </Link>
-              </li>
+              <FooterLink href="/super-admin/login">
+                Super Admin Login
+              </FooterLink>
 
-              <li>
-                <Link href="/register">
-                  Create Account
-                </Link>
-              </li>
+              <FooterLink href="/student/register">
+                Create Student Account
+              </FooterLink>
 
             </ul>
 
           </div>
 
-          {/* Column 4 */}
+
+          {/* ================= CONTACT ================= */}
+
           <div>
 
-            <h3 className="text-white text-xl font-semibold mb-6">
+            <h3 className="text-white text-lg font-bold mb-7">
               Contact Us
             </h3>
 
             <div className="space-y-5">
 
-            <div className="flex gap-3">
-                <FaEnvelope className="text-purple-400 mt-1 text-lg" />
-                <span>support@jmedusphere.com</span>
-              </div>
+              {/* Email */}
 
-              <div className="flex gap-3">
-                <FaPhone className="text-purple-400 mt-1 text-lg" />
-                <span>+234 XXX XXX XXXX</span>
-              </div>
+              <a
+                href="mailto:info@jmedusphere.com"
+                className="flex items-start gap-4 group"
+              >
 
-              <div className="flex gap-3">
-                <FaLocationDot className="text-purple-400 mt-1 text-lg" />
-                <span>
-                  Serving Institutions Across Nigeria
+                <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-purple-900/40 text-purple-400 flex items-center justify-center group-hover:bg-purple-700 group-hover:text-white transition-all duration-300">
+                  <FaEnvelope />
                 </span>
+
+                <span className="pt-2 text-gray-400 group-hover:text-purple-400 transition">
+                  info@jmedusphere.com
+                </span>
+
+              </a>
+
+
+              {/* Phone */}
+
+              <a
+                href="tel:+2340000000000"
+                className="flex items-start gap-4 group"
+              >
+
+                <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-purple-900/40 text-purple-400 flex items-center justify-center group-hover:bg-purple-700 group-hover:text-white transition-all duration-300">
+                  <FaPhone />
+                </span>
+
+                <span className="pt-2 text-gray-400 group-hover:text-purple-400 transition">
+                  +234 XXX XXX XXXX
+                </span>
+
+              </a>
+
+
+              {/* Location */}
+
+              <div className="flex items-start gap-4">
+
+                <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-purple-900/40 text-purple-400 flex items-center justify-center">
+                  <FaLocationDot />
+                </span>
+
+                <span className="pt-2 text-gray-400">
+                  Serving Institutions
+                  <br />
+                  Across Nigeria
+                </span>
+
               </div>
 
             </div>
 
-            <div className="mt-8 space-y-3">
 
-              <Link href="/" className="block">
-                Privacy Policy
-              </Link>
+            {/* Legal Links */}
 
-              <Link href="/" className="block">
-                Terms & Conditions
-              </Link>
+            <div className="mt-8 pt-7 border-t border-gray-800">
 
-              <Link href="/" className="block">
-                Help Centre
-              </Link>
+              <ul className="space-y-3">
+
+                <li>
+                  <Link
+                    href="/privacy"
+                    className="text-sm text-gray-500 hover:text-purple-400 transition"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link
+                    href="/terms"
+                    className="text-sm text-gray-500 hover:text-purple-400 transition"
+                  >
+                    Terms & Conditions
+                  </Link>
+                </li>
+
+                <li>
+                  <Link
+                    href="/help"
+                    className="text-sm text-gray-500 hover:text-purple-400 transition inline-flex items-center gap-2"
+                  >
+                    Help Centre
+                    <FaArrowRight className="text-xs" />
+                  </Link>
+                </li>
+
+              </ul>
 
             </div>
 
@@ -241,14 +275,19 @@ export default function Footer() {
 
       </div>
 
-      {/* Bottom */}
 
-      <div className="border-t border-gray-800">
+      {/* ================= BOTTOM BAR ================= */}
 
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="relative z-10 border-t border-gray-800">
 
-          <p className="text-sm text-gray-400 text-centre">
+        <div className="max-w-7xl mx-auto px-6 py-7 flex flex-col md:flex-row justify-between items-center gap-4">
+
+          <p className="text-sm text-gray-500 text-center md:text-left">
             © {new Date().getFullYear()} JMEdusphere. All rights reserved.
+          </p>
+
+          <p className="text-sm text-gray-600 text-center">
+            Intelligent Education. Connected Learning.
           </p>
 
         </div>
@@ -256,5 +295,42 @@ export default function Footer() {
       </div>
 
     </footer>
+  );
+}
+
+
+/* =========================================================
+   FOOTER LINK
+========================================================= */
+
+function FooterLink({ href, children }) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className="group inline-flex items-center gap-2 text-gray-400 hover:text-purple-400 transition-all duration-300"
+      >
+        <span className="w-0 group-hover:w-2 h-px bg-purple-500 transition-all duration-300"></span>
+
+        {children}
+      </Link>
+    </li>
+  );
+}
+
+
+/* =========================================================
+   SOCIAL ICON
+========================================================= */
+
+function SocialIcon({ href, label, children }) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:bg-purple-700 hover:border-purple-700 hover:text-white hover:-translate-y-1 transition-all duration-300"
+    >
+      {children}
+    </a>
   );
 }

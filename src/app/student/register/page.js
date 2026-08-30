@@ -112,7 +112,7 @@ await fetch("/api/send-email", {
     });
 
     toast.success(
-      "Account created successfully! 🎉 Welcome to JMEdusphere. Please check your email (or Spam/Junk folder if necessary) and complete your profile."
+      "Account created successfully! Welcome to JMEdusphere. Please check your email (or Spam/Junk folder if necessary) and complete your profile."
     );
 
     setTimeout(() => {
@@ -368,7 +368,7 @@ const handleGoogleSignup = async () => {
 
             <h2 className="text-4xl font-bold text-gray-900 mt-2">
 
-              Create Student Account 🚀
+              Create Student Account
 
             </h2>
 
@@ -514,21 +514,27 @@ const handleGoogleSignup = async () => {
     className="mt-1 accent-purple-700 cursor-pointer"
   />
 
-  <label className="text-sm text-gray-600 leading-6 cursor-pointer">
+  <label className="text-sm text-gray-600 leading-6">
+  I agree to{" "}
 
-    I agree to the
+  <Link
+    href="/terms"
+    target="_blank"
+    className="text-purple-700 font-medium hover:text-purple-900 hover:underline"
+  >
+    Terms & Conditions
+  </Link>
 
-    <span className="text-purple-700 font-medium cursor-pointer">
-      {" "}Terms & Conditions
-    </span>
+  {" "}and{" "}
 
-    {" "}and{" "}
-
-    <span className="text-purple-700 font-medium cursor-pointer">
-      Privacy Policy
-    </span>
-
-  </label>
+  <Link
+    href="/privacy"
+    target="_blank"
+    className="text-purple-700 font-medium hover:text-purple-900 hover:underline"
+  >
+    Privacy Policy
+  </Link>
+</label>
 
 </div>
 

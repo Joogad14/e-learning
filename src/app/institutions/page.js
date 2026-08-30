@@ -121,7 +121,7 @@ export default function InstitutionsPage() {
 
       <div
         data-aos="zoom-in"
-        className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-300 border"
+        className="bg-gray-50 p-5 rounded-2xl shadow hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
       >
         <FaUniversity className="text-5xl text-purple-700 mb-6" />
 
@@ -140,7 +140,7 @@ export default function InstitutionsPage() {
       <div
         data-aos="zoom-in"
         data-aos-delay="100"
-        className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-300 border"
+        className="bg-gray-50 p-5 rounded-2xl shadow hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
       >
         <FaSchool className="text-5xl text-purple-700 mb-6" />
 
@@ -159,7 +159,7 @@ export default function InstitutionsPage() {
       <div
         data-aos="zoom-in"
         data-aos-delay="200"
-        className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-300 border"
+        className="bg-gray-50 p-5 rounded-2xl shadow hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
       >
         <FaChalkboardTeacher className="text-5xl text-purple-700 mb-6" />
 
@@ -178,7 +178,7 @@ export default function InstitutionsPage() {
       <div
         data-aos="zoom-in"
         data-aos-delay="300"
-        className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-300 border"
+        className="bg-gray-50 p-5 rounded-2xl shadow hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
       >
         <FaUserGraduate className="text-5xl text-purple-700 mb-6" />
 
@@ -197,7 +197,7 @@ export default function InstitutionsPage() {
       <div
         data-aos="zoom-in"
         data-aos-delay="400"
-        className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-300 border"
+        className="bg-gray-50 p-5 rounded-2xl shadow hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
       >
         <FaGlobeAfrica className="text-5xl text-purple-700 mb-6" />
 

@@ -258,7 +258,7 @@ const handleGoogleLogin = async () => {
 
             <h2 className="text-4xl font-bold text-gray-900 mt-2">
 
-              Welcome Back 👋
+              Welcome Back
 
             </h2>
 
