@@ -4,6 +4,7 @@ import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import Link from "next/link";
 import Image from "next/image";
+import { FaEnvelope } from "react-icons/fa";
 
 import BackToTop from "@/components/home/BackToTop";
 import AIAssistant from "@/components/ai/AIAssistant";
@@ -414,6 +415,11 @@ export default function ContactPage() {
     >
       Full Name
     </label>
+    <div className="relative">
+                    
+                                    <FaEnvelope
+                                      className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
+                                    />
 
     <input
       id="fullName"
@@ -427,8 +433,10 @@ export default function ContactPage() {
         })
       }
       placeholder="Enter your full name"
-      className="w-full border-2 border-gray-200 bg-white rounded-xl px-4 py-3.5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+      className="w-full h-14 rounded-xl border border-gray-300 bg-white pl-12 pr-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+                
     />
+    </div>
   </div>
 
   {/* Email */}

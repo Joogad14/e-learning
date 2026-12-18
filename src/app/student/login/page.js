@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState } from "react"; 
 import Image from "next/image";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaEnvelope } from "react-icons/fa";
 import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
+  signOut,
 } from "firebase/auth";
 
 import { auth } from "@/firebase/firebase";
@@ -38,13 +39,46 @@ export default function StudentLogin() {
   try {
     setLoading(true);
 
-    await signInWithEmailAndPassword(auth, email, password);
+    const userCredential = await signInWithEmailAndPassword(
+  auth,
+  email,
+  password
+);
 
-    toast.success("Login successful! Redirecting...");
+const user = userCredential.user;
 
-    setTimeout(() => {
-      router.push("/student/dashboard");
-    }, 1500);
+// Get Firebase ID token
+const idToken = await user.getIdToken();
+
+console.log("STUDENT TOKEN:", idToken);
+
+// Verify student against MongoDB
+const response = await fetch("/api/student/verify", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${idToken}`,
+  },
+});
+
+const result = await response.json();
+
+if (!response.ok) {
+  await signOut(auth);
+
+  toast.error(
+    result.message || "You are not authorized to access the Student portal."
+  );
+
+  return;
+}
+
+console.log("Student verified:", result.data);
+
+toast.success("Login successful! Redirecting...");
+
+setTimeout(() => {
+  router.push("/student/dashboard");
+}, 1500);
 
   } catch (error) {
     switch (error.code) {
@@ -341,14 +375,22 @@ const handleGoogleLogin = async () => {
     Email Address
   </label>
 
+  <div className="relative">
+  
+                  <FaEnvelope
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
+
   <input
   type="email"
   value={email}
   onChange={(e) => setEmail(e.target.value)}
   placeholder="Enter your email"
-  className="w-full h-14 rounded-xl border border-gray-300 bg-white px-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+  className="w-full h-14 rounded-xl border border-gray-300 bg-white pl-12 pr-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+                
 />
 
+</div>
 </div>
 
 {/* Password */}

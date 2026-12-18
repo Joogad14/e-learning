@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
-import { FaEye, FaEyeSlash, FaSpinner } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaSpinner, FaEnvelope } from "react-icons/fa";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -444,13 +444,21 @@ const handleGoogleSignup = async () => {
             Email Address
         </label>
 
+        <div className="relative">
+        
+                        <FaEnvelope
+                          className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
+                        />
+
         <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
-            className="w-full h-14 rounded-xl border border-gray-300 bg-white px-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+            className="w-full h-14 rounded-xl border border-gray-300 bg-white pl-12 pr-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+                
         />
+        </div>
         </div>   
 
         <div className="mt-6">

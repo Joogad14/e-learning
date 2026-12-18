@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { sendPasswordResetEmail } from "firebase/auth";
-
+import { FaEnvelope } from "react-icons/fa";
 import { auth } from "@/firebase/firebase";
 import { toast } from "react-hot-toast";
 import { useRouter } from "next/navigation";
@@ -228,14 +228,19 @@ export default function ForgotPassword() {
   <label className="block mb-2 text-sm font-medium text-gray-700">
     Email Address
   </label>
+<div className="relative">
 
+                <FaEnvelope
+                  className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"
+                />
   <input
     type="email"
     value={email}
     onChange={(e) => setEmail(e.target.value)}
     placeholder="Enter your registered email"
-    className="w-full h-14 rounded-xl border border-gray-300 bg-white px-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
-  />
+    className="w-full h-14 rounded-xl border border-gray-300 bg-white pl-12 pr-5 text-gray-800 placeholder:text-gray-400 outline-none focus:border-purple-700 focus:ring-4 focus:ring-purple-100 transition"
+    />
+  </div>
 </div>
 
 <button
